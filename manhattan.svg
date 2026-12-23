@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 220" fill="none">
+  <defs>
+    <linearGradient id="glow" x1="0" x2="1" y1=".15" y2=".85">
+      <stop stop-color="#203b35"/><stop offset=".7" stop-color="#30524a"/><stop offset="1" stop-color="#183b33"/>
+    </linearGradient>
+    <linearGradient id="brass" x1=".15" x2=".8" y1=".8" y2=".15">
+      <stop stop-color="#b49356"/><stop offset=".55" stop-color="#edcc8a"/><stop offset="1" stop-color="#efd6a5"/>
+    </linearGradient>
+    <pattern id="a" patternUnits="userSpaceOnUse" width="5" height="6">
+      <path d="M1 0v4m1-4v4" stroke="#e0bf82" stroke-width=".55"/>
+    </pattern>
+    <pattern id="b" patternUnits="userSpaceOnUse" width="3.5" height="4">
+      <path d="M1 0v2" stroke="#d8b377" stroke-width=".7"/>
+    </pattern>
+    <pattern id="c" patternUnits="userSpaceOnUse" width="4" height="8">
+      <path d="M.5 0v8M2 0v6" stroke="#dfba7d" stroke-width=".6"/>
+    </pattern>
+    <pattern id="shade" patternUnits="userSpaceOnUse" width="3" height="3">
+      <path d="M0 3l3-3" stroke="#c5a76e" stroke-width=".45"/>
+    </pattern>
+    <g id="tower" stroke="url(#brass)" stroke-width=".8">
+      <path fill="#1a3933" d="M0 100V9L25 0l15 6v94"/>
+      <path fill="url(#a)" d="M0 100V13l25-9v96"/>
+      <path d="M0 9L25 0v100M25 4l15 6M3 8v92m19-99v99m5-98v98"/>
+      <path fill="url(#b)" opacity=".75" d="M28 100V8l9 4v88"/>
+    </g>
+    <g id="stepped" stroke="#d0ae70" stroke-width=".9">
+      <path fill="#1c3933" d="M0 100V34h5V20h5V9h6V3h8v6h6v11h5v14h5v66"/>
+      <path fill="url(#c)" d="M0 100V37h6V23h6V12h6V6h4v6h6v11h5v14h5v63"/>
+      <path d="M20 3V-6M10 9v91M30 9v91M5 20v80M35 20v80M16 3v97M24 3v97"/>
+    </g>
+    <path id="horizon" d="M0 202v-22h12v-14h6v-4h7v5h6v-15h9v5h8v-6h10v-9h5v-9h12v5h6v25h12v-10h6v-27h7v-4h7v4h9v16h6v-23h5v-5h4v-12h6v12h4v5h5v34h5v-14h15v10h14v-21h7v-32h12v37h11v-8h4v-4h7v4h8v31h14v46Z"/>
+    <g id="block" stroke="#dabb82" stroke-width=".75">
+      <path fill="#18352f" d="M0 100V3l5-3h23l6 3v97"/>
+      <path d="M0 5h34M5 0v100M28 0v100M6 8h20v92H6z" fill="url(#a)"/>
+      <path d="M0 9h34M0 13h34M0 17h34M10 18v82m13-82v82"/>
+    </g>
+  </defs>
+  <!-- A stepped skyline in three planes, with a thin brass sun behind the spire. -->
+  <rect width="740" height="220" fill="url(#glow)"/>
+  <g stroke="#c9b37e" stroke-width=".6">
+    <g opacity=".45">
+      <circle cx="447" cy="146" r="117"/><circle cx="447" cy="146" r="121"/>
+      <circle cx="447" cy="146" r="148" opacity=".5"/>
+      <circle cx="447" cy="146" r="190" opacity=".35"/>
+      <path d="M179 95h162M246 98h65m194-29h160m-98-3h42M375 42h72M252 75h57m-32-3h13M95 119h182m-45 5h45m282-87h67m-31-3h14M358 57h26m296 35h60M315 109h112"/>
+    </g>
+    <circle cx="447" cy="146" r="106" fill="url(#shade)" opacity=".35"/>
+    <path opacity=".42" d="M278 138h406M238 159h362M512 5v189M456 90h111m-13 3h56M712 26h28"/>
+    <g fill="url(#b)" opacity=".45">
+      <use href="#horizon" x="30"/><use href="#horizon" x="260" y="-23"/><use href="#horizon" x="475" y="-6"/>
+    </g>
+  </g>
+  <g opacity=".68">
+    <use href="#block" transform="translate(196 155) scale(.7 .55)"/>
+    <use href="#stepped" transform="translate(234 113) scale(.83 1)"/>
+    <use href="#tower" transform="translate(269 136) scale(.68 .7)"/>
+    <use href="#tower" transform="translate(292 88) scale(.88 1.25)"/>
+    <use href="#block" transform="translate(334 114) scale(1.2 1)"/>
+    <use href="#stepped" transform="translate(409 91) scale(1 1.2)"/>
+    <use href="#tower" transform="translate(446 119) scale(.95 1.1)"/>
+    <use href="#block" transform="translate(553 98) scale(1 1.15)"/>
+    <use href="#stepped" transform="translate(601 68) scale(1.12 1.55)"/>
+    <use href="#tower" transform="translate(643 103) scale(1 1.1)"/>
+    <use href="#block" transform="translate(695 67) scale(1.3 1.4)"/>
+  </g>
+  <g stroke="url(#brass)" stroke-width=".83" stroke-linejoin="round">
+    <path fill="#17362f" d="M470 210v-61h7v-37h6V85h7V73h6V61h5v-6h5v-9h3V32h6v14h3v9h5v6h5v12h6v12h7v27h6v37h7v61"/>
+    <path fill="url(#c)" d="M472 192v-40h7v-37h6V88h7V76h6V64h5v-5h18v5h5v12h6v12h7v27h6v37h7v40"/>
+    <path d="M512 10v22m-2 0V21h4v11m-8 14h12m-12 3h12m-17 6h22m-27 6h32m-38 12h44m-51 12h58m-64 27h70M490 73v99m44-99v99M496 61v114m32-114v114M501 55v122m22-122v122M506 55v124m12-124v124M512 32v150" />
+    <path d="M484 89v90m56-90v90m-62-64v64m68-64v64" stroke-width="2"/>
+    <path fill="#193931" d="M361 207v-86h4v-11h4v-10h4q0-8 4-14q0-10 7-16q4-5 5-22q1 17 5 22q7 6 7 16q4 6 4 14h4v10h4v11h4v86"/>
+    <path fill="url(#a)" d="M362 190v-66h5v-11h5v-10h34v10h5v11h5v66"/>
+    <path d="M389 46V191M384 70l5 8l5-8M377 86q12-15 24 0m-28 14q16-28 32 0m-36 10q20-31 40 0m-44 0v65m48-65v65m-40-75v74m32-74v74m-27-50h22m-18-22v80m14-80v80"/>
+  </g>
+  <use href="#tower" transform="translate(652 45) scale(1.35 1.9)"/>
+  <use href="#tower" transform="translate(700 105) scale(1.6 1.22)"/>
+  <use href="#block" transform="translate(570 125) scale(1.5 .94)"/>
+  <use href="#tower" transform="translate(530 151) scale(1.45 .8)"/>
+  <use href="#stepped" transform="translate(611 146) scale(1.7 .95)"/>
+  <use href="#tower" transform="translate(419 141) scale(1.42 .86)"/>
+  <use href="#block" transform="translate(320 159) scale(1.68 .75)"/>
+  <use href="#tower" transform="translate(282 178) scale(1.45 .58)"/>
+  <use href="#block" transform="translate(213 173) scale(1.32 .65)"/>
+  <use href="#horizon" stroke="#dab472" stroke-width=".65" fill="#193830" y="45" x="89"/>
+  <use href="#horizon" stroke="#dab472" stroke-width=".65" fill="#183630" y="61" x="339"/>
+  <use href="#horizon" stroke="#dab472" stroke-width=".65" fill="#14342c" y="67" x="562"/>
+</svg>

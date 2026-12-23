@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>DealLens | Acquisition diligence</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body>
+<header><div class="brand"><img src="mark.svg" alt="">DealLens</div>
+<nav aria-label="Workspace"><button data-page="review" aria-pressed="true">Review a contract</button><button data-page="results" aria-pressed="false">Measured results</button><button data-page="method" aria-pressed="false">Project &amp; method</button></nav>
+<div class="status">In browser</div><button class="guide" onclick="document.querySelector('dialog').showModal()">User guide</button></header>
+<main>
+<section id="review">
+<div class="hero"><small>M&amp;A due diligence</small><h1>Contract review</h1><p>Find key provisions, verify the wording and build a diligence checklist.</p></div>
+<div class="pair">
+<section class="panel">
+<h2><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h4"/></svg>Contract source</h2>
+<div class="switch" role="group" aria-label="Contract source"><button data-source="example" aria-pressed="true">Example contract</button><button data-source="paste" aria-pressed="false">Paste text</button><button data-source="upload" aria-pressed="false">Upload a document</button></div>
+<div id="example"><label>Public contract<select id="sample"></select></label><p class="meta" id="meta">Loading public examples…</p></div>
+<div id="paste" hidden><label>Contract text<textarea id="input" maxlength="200000" rows="6" placeholder="Paste an agreement or a passage with its surrounding text."></textarea></label></div>
+<div id="upload" hidden><label>Searchable PDF or UTF-8 TXT<input type="file" id="file" accept=".txt,.pdf"></label><p class="meta" id="fileInfo">Up to 20 MB and 200,000 characters. Scans require OCR first.</p></div>
+<details id="original"><summary>Read source document</summary><pre id="sourceText"></pre></details>
+</section>
+<section class="panel settings"><h2><svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4 M7 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M13 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0"/></svg>Review settings</h2>
+<label>Model<select id="model"><option value="finetuned">Fine-tuned transformer</option><option value="tfidf">TF-IDF baseline</option><option value="keyword">Keyword baseline</option></select></label>
+<div><label class="toggle"><input type="checkbox" id="broad" role="switch">Broader review</label><p class="meta" id="hint"></p></div>
+<button class="primary" id="analyze" disabled>Analyze contract</button>
+</section></div>
+<div id="message" role="status" aria-live="polite"></div>
+<section id="scope"><small>Provisions covered</small><div class="types"></div></section>
+<div id="output" hidden>
+<small tabindex="-1" id="summary">Review summary</small><div class="metrics" id="counts"></div>
+<p class="meta" id="runMode"></p>
+<details class="rank"><summary>Review the highest-ranked passages at a fixed budget</summary>
+<div class="inner"><p>Ranking uses the highest category score for each passage, including scores below the flag thresholds. Ties follow source order.</p>
+<label>Review budget (%)<select id="budget"><option>5</option><option>10</option><option selected>20</option><option>30</option><option>50</option><option>75</option><option>100</option></select></label><p id="selected"></p>
+<label>Inspect by rank<select id="rankSelect"></select></label><blockquote id="rankQuote"></blockquote></div></details>
+<section class="panel"><h2>Inspect the evidence</h2><p>Scores rank matches to a category. Overlapping passages can refer to the same clause. Check the original wording, definitions and exceptions.</p>
+<div id="filters"></div><div id="cards"></div></section>
+<section class="panel" id="checklist"><h2>Build the diligence checklist</h2><p>Type notes beside each flag. Your export includes every flag, even when you filter the evidence. Download before changing settings or leaving.</p>
+<div class="tablewrap"><table><thead><tr><th>Passage</th><th>Provision</th><th>Analyst notes</th><th>Score</th><th>Review question</th></tr></thead><tbody id="rows"></tbody></table></div>
+<button class="primary" id="download">Download checklist (.csv)</button></section>
+</div></section>
+<section id="results" hidden><div class="hero"><small>Measured results</small><h1>Model performance</h1><p>How well did each model find relevant language in 102 unseen contracts?</p></div>
+<h2>Fine-tuned DistilBERT at a 20% review budget</h2>
+<div class="metrics"><div>Windows reviewed<strong>1,079 / 5,182</strong></div><div>Positive windows reached<strong>311 / 352</strong></div><div>Annotated spans reached<strong>354 / 377</strong></div></div>
+<section class="panel"><h2>Model comparison</h2><p>Macro scores give every category equal weight. The 95% intervals resample whole contracts. Higher recall can mean more false alarms.</p>
+<div class="tablewrap"><table><thead><tr><th>Model</th><th>Macro F1</th><th>Recall</th><th>Precision</th><th>95% F1 interval</th></tr></thead><tbody id="stats"></tbody></table></div>
+<label>Research figures<select id="chart"><option value="review_budget">Review budget</option><option value="model_comparison">Model comparison</option><option value="category_f1">Performance by provision</option><option value="learning_curves">Optimization and validation</option></select></label>
+<img id="plot" alt="Recall at different review budgets" src="review_budget.png"><p>Window coverage measures prioritization. It does not establish analyst time savings.</p></section></section>
+<section id="method" hidden><div class="hero"><small>Project &amp; method</small><h1>Inside DealLens</h1><p>Can a small transformer help a deal team decide which passages to read first?</p></div>
+<section class="panel"><h2>From contracts to candidate passages</h2><p><b>01 &nbsp; Public data</b> &nbsp; The Atticus Project’s <a href="https://www.atticusprojectai.org/cuad/">CUAD dataset</a> contains 510 commercial contracts with expert annotations. DealLens studies five of the 41 provision types.</p><p><b>02 &nbsp; Model design</b> &nbsp; A fine-tuned DistilBERT encoder scores each overlapping passage for all five categories. We compare it with keyword rules, TF-IDF logistic regression and a frozen encoder.</p>
+<p><b>03 &nbsp; Evaluation</b> &nbsp; Training, validation and test contracts are separate. Validation data determines the thresholds. The standard setting optimizes F1. Broader review uses F2 to give recall more weight.</p>
+<p><b>04 &nbsp; Browser inference</b> &nbsp; Public examples use saved test predictions. New documents run on your device with the exported PyTorch model via ONNX Runtime Web, or with the selected baseline. This educational prototype uses PDF.js for PDF extraction. Tokenization of unusual characters or complex layouts may differ from the Python app.</p></section>
+<section class="panel"><h2>Questions for the deal team</h2><div id="questions"></div></section></section>
+</main>
+<footer><span>DealLens</span>Research prototype · Verify findings against the original contract. <a href="https://github.com/Peyton-Ballantyne/deallens-live">GitHub &amp; data credits ↗</a></footer>
+<dialog><form method="dialog"><button style="float:right" aria-label="Close">✕</button></form><h2>DealLens user guide</h2>
+<h3>01 &nbsp; Choose a contract</h3><p>Keep El Pollo Loco selected and click <b>Analyze contract</b>. The first run shows 66 passages reviewed, 12 flagged and four provision types.</p>
+<h3>02 &nbsp; Check the evidence</h3><p>Compare Anti-Assignment in passage 39 with the exception in passage 40. At a 20% budget, rank 11 is passage 42. Turn on Broader review and analyze again to see its termination flag.</p>
+<h3>03 &nbsp; Save your work</h3><p>Type analyst notes and download the CSV before changing inputs. Notes last only for this review.</p>
+<h3>Review a new document</h3><p>Paste text or choose a searchable PDF or UTF-8 TXT file. Use public or synthetic examples. New text is analyzed in your browser. The transformer loads about 266 MB on first use. Try TF-IDF on a slower connection.</p></dialog>
+</body></html>
